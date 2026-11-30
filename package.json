@@ -1,0 +1,58 @@
+{
+  "name": "citty-plugin-no-color",
+  "version": "1.0.0",
+  "description": "A citty plugin for disabling CLI colors with --no-color",
+  "license": "MIT",
+  "author": "Teplostanski Igor <hi@teplostanski.me>",
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "import": "./dist/index.mjs"
+    }
+  },
+  "types": "./dist/index.d.mts",
+  "engines": {
+    "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
+  },
+  "packageManager": "pnpm@12.23.0",
+  "scripts": {
+    "build": "tsdown",
+    "dev": "tsdown --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "pnpm run build && vitest run",
+    "prepare": "husky",
+    "prepublishOnly": "pnpm run typecheck && pnpm test",
+    "check": "pnpm lint && pnpm typecheck",
+    "check:fix": "pnpm lint:fix && pnpm typecheck",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "format": "biome format --write ."
+  },
+  "peerDependencies": {
+    "citty": ">=0.2.2"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.9",
+    "@teplostanski/biome-config": "^2.0.3",
+    "@types/node": "^26.6.11",
+    "citty": "0.2.2",
+    "husky": "^9.1.7",
+    "tsdown": "0.23.7",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "citty",
+    "plugin",
+    "cli",
+    "no-color"
+  ]
+}
