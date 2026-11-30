@@ -1,9 +1,17 @@
 {
   "name": "citty-plugin-no-color",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A citty plugin for disabling CLI colors with --no-color",
   "license": "MIT",
   "author": "Teplostanski Igor <hi@teplostanski.me>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/teplostanski/citty-plugin-no-color.git"
+  },
+  "bugs": {
+    "url": "https://github.com/teplostanski/citty-plugin-no-color/issues"
+  },
+  "homepage": "https://github.com/teplostanski/citty-plugin-no-color#readme",
   "type": "module",
   "sideEffects": false,
   "files": [

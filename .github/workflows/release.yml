@@ -1,0 +1,41 @@
+name: release
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  npm-release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    outputs:
+      prerelease: ${{ steps.publish.outputs.prerelease }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: teplostanski/actions/npm-dist-tag@v1
+        id: dist-tag
+
+      - uses: teplostanski/actions/npm-release@v1
+        id: publish
+        with:
+          dist-tag: ${{ steps.dist-tag.outputs.tag }}
+          prepare-command: pnpm check && pnpm build && pnpm test
+
+  github-release:
+    needs: npm-release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ${{ github.ref_name }}
+          generate_release_notes: true
+          prerelease: ${{ needs.npm-release.outputs.prerelease == 'true' }}
